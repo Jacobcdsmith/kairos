@@ -89,6 +89,8 @@ kairos = ["infrastructure/database/migrations/script.py.mako"]
 
 [tool.ruff]
 line-length = 100
+# CI annotations: surface each lint finding on the PR diff
+output-format = "github"
 target-version = "py312"
 extend-exclude = ["tests/fixtures"]
 
