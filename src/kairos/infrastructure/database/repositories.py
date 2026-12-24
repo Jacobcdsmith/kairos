@@ -198,3 +198,48 @@ def list_events(
     if since is not None:
         stmt = stmt.where(EventRow.occurred_at >= since)
     return list(session.execute(stmt).scalars().all())
+
+
+# --- field computation (whole-workspace reads) ---
+
+
+def list_all_artifacts(session: Session) -> list[ArtifactRow]:
+    return list(session.execute(select(ArtifactRow)).scalars().all())
+
+
+def list_all_spans(session: Session) -> list[SourceSpanRow]:
+    return list(session.execute(select(SourceSpanRow)).scalars().all())
+
+
+def list_all_entities(session: Session) -> list[EntityRow]:
+    return list(session.execute(select(EntityRow)).scalars().all())
+
+
+def list_all_mentions(session: Session) -> list[MentionRow]:
+    return list(session.execute(select(MentionRow)).scalars().all())
+
+
+def list_all_relations(session: Session) -> list[RelationRow]:
+    return list(session.execute(select(RelationRow)).scalars().all())
+
+
+def list_all_well_members(session: Session) -> list[WellMemberRow]:
+    return list(session.execute(select(WellMemberRow)).scalars().all())
+
+
+def find_user_relation(
+    session: Session,
+    subject_id: str,
+    predicate: str,
+    object_id: str,
+    evidence_span_id: str,
+) -> RelationRow | None:
+    """Exact-match lookup backing ``kairos relate`` idempotency."""
+    stmt = select(RelationRow).where(
+        RelationRow.subject_id == subject_id,
+        RelationRow.predicate == predicate,
+        RelationRow.object_id == object_id,
+        RelationRow.evidence_span_id == evidence_span_id,
+        RelationRow.origin == "user",
+    )
+    return session.execute(stmt).scalar_one_or_none()

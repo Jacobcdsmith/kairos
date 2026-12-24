@@ -215,6 +215,41 @@ List every coherence well with its member count.
 
 ---
 
+## `kairos relate <subject-id> <predicate> <object-id> --evidence <span-id> [--note text]`
+
+Assert a semantic relational variable (`origin = user`). Predicates:
+`corroborates`, `contradicts`, `paste_carried_from`, `supersedes`,
+`authored_by`, `migrated_to`. Endpoints may be entity, artifact, or span
+ids. The evidence span is required — no evidence, no relation — and
+re-asserting the same subject/predicate/object/evidence is idempotent.
+
+```
+$ kairos relate <beta-id> corroborates <alpha-id> --evidence <span-id>
+Asserted entity <beta-id> corroborates entity <alpha-id> (relation ..., evidence span ...)
+```
+
+---
+
+## `kairos field [--well <name>] [--json] [--limit N] [--evidence-limit N]`
+
+Coherence-field topography derived from relation variables, mentions, and
+well membership — deterministic, no embeddings, no similarity. Shows
+deepest wells (evidence mass), deepest entities (coherence depth),
+contradiction ridges, boundary crossings, and the flat-entity count
+(no evidence recorded). The report is a bounded summary: `--limit`
+(default 10) caps every section and `--evidence-limit` (default 100) caps
+the evidence span ids carried per entity/well, while complete counts
+(`tension_count`, `contradiction_ridge_count`, `boundary_crossing_count`,
+`evidence_span_count`) always ride alongside and `truncated` names every
+section that was cut. `--json` emits that bounded report: every number
+with its formula terms and evidence span ids. The published formula lives in
+`kairos.services.field` (corroborates +1.0, paste_carried_from +0.25,
+contradicts -1.0, supersedes +/-0.5 directional, authored_by/migrated_to
+0.0 boundary-only, structural +0.1, mention +0.05). Speaker boundaries are
+reported unavailable: the schema records no speaker.
+
+---
+
 ## `kairos config <symbol>`
 
 Look up one Kconfig symbol by name (from an ingested Kconfig-menu JSON
@@ -309,3 +344,17 @@ The Terminal Lineage Interface requires the optional 'tui' extra.
   Install it with:  pip install -e ".[tui]"
   Then run:         kairos tui
 ```
+
+---
+
+## `kairos mcp [--workspace <path>] [--transport stdio|streamable-http] [--host <host>] [--port <port>]`
+
+Serves the workspace over the Model Context Protocol so any MCP-speaking
+LLM (Claude, ChatGPT, Codex, …) can plug in: `kairos_search`,
+`kairos_field` (bounded), `kairos_wells_list`, `kairos_well_show`,
+`kairos_relate` (evidence span required), `kairos_doctor`. Optional:
+requires `pip install -e ".[mcp]"`; without it, prints an install
+message and exits `1`. Stdio is the default transport;
+`streamable-http` serves `/mcp` on loopback by default — the server has
+no auth of its own and `kairos_relate` writes, so tunnel/proxy it with
+access control in front. Full guide with client configs: [docs/mcp.md](mcp.md).

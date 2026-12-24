@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.JacobCDSmith/kairos -->
+
 <div align="center">
 
 ```
@@ -56,14 +58,22 @@ This is the **v0.1 substrate + v0.2-alpha interface**. Both are fully usable wit
 ### One-shot install
 
 ```bash
-git clone https://github.com/Jacobcdsmith/kairos.git
-cd kairos
+# MCP server, one command (official MCP Registry: io.github.JacobCDSmith/kairos)
+uvx kairos-provenance mcp --workspace /path/to/workspace
 
+# Or install the CLI (command name stays `kairos`)
+pip install kairos-provenance
+kairos --help
+```
+
+From source:
+
+```bash
+git clone https://github.com/JacobCDSmith/kairos.git
+cd kairos
 python -m venv .venv
 source .venv/bin/activate   # macOS/Linux
-# .venv\Scripts\activate     # Windows
-
-pip install -e ".[all]"      # CLI + TUI + dev tooling, one command
+pip install -e ".[all]"      # CLI + TUI + MCP + dev tooling, one command
 ```
 
 <details open>
@@ -92,6 +102,21 @@ kairos tui                   # auto-ingests, tutorial on first run
 Three panes: Explorer (results list), Workspace (transcript), Evidence (full citation). Keyboard-driven. Same service layer as the CLI. See [docs/tli.md](docs/tli.md).
 </details>
 
+<details>
+<summary><b>MCP mode</b> — plug any LLM into the workspace:</summary>
+
+```bash
+pip install kairos-provenance   # MCP SDK included by default
+kairos mcp --workspace /path/to/workspace                      # stdio
+kairos mcp --transport streamable-http --port 8000            # /mcp over HTTP
+```
+
+Tools: `kairos_search`, `kairos_field` (bounded), `kairos_wells_list`,
+`kairos_well_show`, `kairos_relate` (evidence span required — no
+evidence, no relation), `kairos_doctor`. Client configs for Claude,
+ChatGPT, and Codex in [docs/mcp.md](docs/mcp.md).
+</details>
+
 ---
 
 ## Command reference
@@ -110,6 +135,8 @@ Three panes: Explorer (results list), Workspace (transcript), Evidence (full cit
 | `kairos well` | Create/add/show/list coherence wells | 0 / 1 |
 | `kairos doctor` | Workspace health checks | 0 / 2 |
 | `kairos tui` | Launch the Terminal Lineage Interface | 0 |
+| `kairos relate` / `kairos field` | Evidence-backed semantic relations / coherence-field topography | 0 / 1 |
+| `kairos mcp` | MCP server: plug any LLM into the workspace (stdio + streamable HTTP) | 0 / 1 |
 | `kairos demo` | Self-contained walkthrough (no external deps) | 0 / 1 |
 
 Every command fails with a non-zero exit code and an actionable message — never a bare traceback, never a silent no-op. Full reference with options in [docs/cli.md](docs/cli.md).

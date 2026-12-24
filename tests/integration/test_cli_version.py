@@ -15,7 +15,7 @@ from kairos.cli.main import app
 def test_version_flag_matches_package_metadata(runner: CliRunner) -> None:
     result = runner.invoke(app, ["--version"])
     assert result.exit_code == 0
-    installed_version = pkg_version("kairos")
+    installed_version = pkg_version("kairos-provenance")
     assert installed_version in result.output
     assert __version__ == installed_version
 

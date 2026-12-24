@@ -73,7 +73,13 @@ class EntityType(StrEnum):
 
 
 class RelationPredicate(StrEnum):
-    """Derivation rules for machine-created links between source objects."""
+    """Typed links between source objects.
+
+    The first seven are structural predicates machine-derived by parsers
+    (``origin=derived``). The last six are semantic relational variables
+    asserted by the owner via ``kairos relate`` (``origin=user``); each one
+    requires an evidence span. See docs/relation-registry.md.
+    """
 
     HEADING_CONTAINS = "heading_contains"
     PAGE_PRECEDES = "page_precedes"
@@ -82,6 +88,27 @@ class RelationPredicate(StrEnum):
     DEPENDS_ON = "depends_on"
     LOG_IN_SESSION = "log_in_session"
     IMPORTS = "imports"
+    # Semantic relational variables (owner-asserted, evidence required).
+    CORROBORATES = "corroborates"
+    CONTRADICTS = "contradicts"
+    PASTE_CARRIED_FROM = "paste_carried_from"
+    SUPERSEDES = "supersedes"
+    AUTHORED_BY = "authored_by"
+    MIGRATED_TO = "migrated_to"
+
+
+#: Predicates an owner may assert with ``kairos relate``. Structural
+#: predicates are parser-derived only and are rejected there.
+SEMANTIC_PREDICATES: frozenset[RelationPredicate] = frozenset(
+    {
+        RelationPredicate.CORROBORATES,
+        RelationPredicate.CONTRADICTS,
+        RelationPredicate.PASTE_CARRIED_FROM,
+        RelationPredicate.SUPERSEDES,
+        RelationPredicate.AUTHORED_BY,
+        RelationPredicate.MIGRATED_TO,
+    }
+)
 
 
 class LocatorKind(StrEnum):

@@ -12,10 +12,13 @@ from kairos.cli.commands import (
     config,
     demo,
     doctor,
+    field,
     ingest,
     init,
     logs,
+    mcp,
     note,
+    relate,
     search,
     show,
     trace,
@@ -64,6 +67,9 @@ app.command("logs")(logs.run)
 app.command("doctor")(doctor.run)
 app.command("demo")(demo.run)
 app.command("tui")(tui.run)
+app.command("relate")(relate.run)
+app.command("field")(field.run)
+app.command("mcp")(mcp.run)
 app.add_typer(note.app, name="note")
 app.add_typer(well.app, name="well")
 

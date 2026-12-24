@@ -8,7 +8,7 @@ enforces the "evidence requirement" and "determinism guarantee" columns
 against every parser's actual output, so this table can't silently drift
 from the code.
 
-All seven predicates below are created with `origin = derived` and a
+All seven structural predicates below are created with `origin = derived` and a
 non-empty `derivation_rule` — no exceptions exist in v0.1. See
 [docs/architecture.md](architecture.md#the-provenance-model) for what
 `derived` means relative to `raw`/`extracted`/`user`.
@@ -35,16 +35,28 @@ or "user" variant of it in v0.1). Every entity-creating parser
 finding 6.1 in [docs/v0.1-audit.md](v0.1-audit.md)) creates at least one
 `Mention` grounding every entity it emits to the exact span it came from.
 
-## `user`-origin relations: not yet possible
+## Semantic relational variables — `origin = user`
 
-Nothing in v0.1 ever writes a `relations` row with `origin = user`. The only
-owner-authored tables are `notes` and `well_members`, neither of which is a
-`relations` row. `kairos trace`'s edge rendering reads the real `origin`
-column off each relation (not a hardcoded assumption — see the audit's
-finding 4.2), so if a future milestone ever lets an owner assert a direct
-connection between two objects, it will render correctly as `layer=user`
-without further changes here. Today, "differentiates a user-authored
-connection" is vacuously true: there is nothing to mislabel.
+Owner-asserted via `kairos relate <subject-id> <predicate> <object-id>
+--evidence <span-id> [--note text]`. Endpoints may be entities, artifacts,
+or spans. An evidence span is required — no evidence, no relation — and
+asserting the exact same subject/predicate/object/evidence twice is
+idempotent. Structural predicates above are parser-derived only and are
+rejected by `kairos relate`.
+
+| Predicate | Meaning | Field tension |
+|---|---|---|
+| `corroborates` | Subject independently supports object | +1.0, symmetric |
+| `contradicts` | Subject conflicts with object (a ridge) | -1.0, symmetric |
+| `paste_carried_from` | Subject was copied from object; discounted corroboration | +0.25, symmetric |
+| `supersedes` | Subject replaces object | +0.5 subject / -0.5 object, directional |
+| `authored_by` | Subject was authored by object | 0.0, boundary crossing |
+| `migrated_to` | Subject moved to object | 0.0, boundary crossing |
+
+Tension weights are the published field formula in
+`kairos.services.field`; see docs/field-visualization.md and `kairos field`.
+`kairos trace` renders these edges as `layer=user` from the real `origin`
+column.
 
 ## What `trace` will never show
 
