@@ -1,0 +1,55 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.JacobCDSmith/kairos",
+  "title": "KAIROS",
+  "description": "Local-first provenance workspace for any LLM: search, claim audits, receipts. Zero embeddings.",
+  "version": "0.2.0",
+  "repository": {
+    "url": "https://github.com/JacobCDSmith/kairos",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/JacobCDSmith/kairos",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "kairos-provenance",
+      "version": "0.2.0",
+      "runtimeHint": "uvx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--from",
+          "value": "kairos-provenance==0.2.0",
+          "description": "Pin the PyPI distribution to this registry version."
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "description": "Kairos subcommand that starts the MCP server."
+        },
+        {
+          "type": "named",
+          "name": "--workspace",
+          "isRequired": true,
+          "format": "filepath",
+          "description": "Path to the Kairos workspace root (the directory containing .kairos/), or any directory inside it. Create one with: kairos init <path>",
+          "placeholder": "/path/to/workspace"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "KAIROS_WORKSPACE",
+          "isRequired": false,
+          "format": "filepath",
+          "description": "Alternative to --workspace: workspace root used when the flag is omitted."
+        }
+      ]
+    }
+  ]
+}

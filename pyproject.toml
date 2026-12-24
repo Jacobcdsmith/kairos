@@ -1,7 +1,7 @@
 [project]
-name = "kairos"
-version = "0.1.1"
-description = "KAIROS Framework — a local-first, terminal-native substrate for a single persistent agent runtime."
+name = "kairos-provenance"
+version = "0.2.0"
+description = "KAIROS — local-first provenance workspace and MCP server. Receipts for every claim, zero embeddings."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
@@ -32,7 +32,14 @@ dependencies = [
     "sqlalchemy>=2.0,<3.0",
     "alembic>=1.13,<2.0",
     "pypdf>=4.2,<5.0",
+    # MCP server is a headline surface (official MCP Registry / uvx one-command
+    # install), so the SDK ships by default rather than behind an extra.
+    "mcp>=1.2,<2.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/JacobCDSmith/kairos"
+Repository = "https://github.com/JacobCDSmith/kairos"
 
 [project.optional-dependencies]
 dev = [
@@ -54,6 +61,9 @@ dev = [
 tui = [
     "textual>=0.58,<1.0",
 ]
+# Kept for install compatibility (`kairos-provenance[mcp]`): the MCP SDK is
+# now a base dependency so `uvx kairos-provenance mcp` works in one command.
+mcp = []
 # Test-only: driving KairosApp through Textual's headless Pilot needs an
 # async test runner. Only required to run tests/tui/test_app.py; the rest
 # of the suite (and the base install) is unaffected by its absence.
@@ -63,13 +73,18 @@ tui-test = [
 # Everything: base + CLI extras + TUI + dev tools. One command to get the
 # full KAIROS experience.
 all = [
-    "kairos[dev]",
-    "kairos[tui]",
-    "kairos[tui-test]",
+    "kairos-provenance[dev]",
+    "kairos-provenance[tui]",
+    "kairos-provenance[mcp]",
+    "kairos-provenance[tui-test]",
 ]
 
 [project.scripts]
 kairos = "kairos.cli.main:app"
+# Package-named alias so `uvx kairos-provenance mcp` resolves an executable
+# matching the PyPI distribution name (official MCP Registry clients run
+# `uvx <identifier>`). Same entry point; `kairos` remains the CLI name.
+kairos-provenance = "kairos.cli.main:app"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]

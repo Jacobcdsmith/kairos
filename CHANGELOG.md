@@ -2,6 +2,42 @@
 
 All notable changes to KAIROS are documented in this file.
 
+## [Unreleased]
+
+## [0.2.0] — 2026-12-23
+
+MCP launch release. Distribution renamed to `kairos-provenance` on PyPI
+(`kairos` was taken); the CLI command remains `kairos`, with a
+`kairos-provenance` alias so `uvx kairos-provenance mcp` works. The MCP
+SDK is now a base dependency. Prepared for the official MCP Registry as
+`io.github.JacobCDSmith/kairos` (see `server.json`).
+
+### Added
+
+- **MCP server** (`kairos mcp`, SDK included by default): plug any
+  MCP-speaking LLM (Claude, ChatGPT, Codex, …) into a workspace over
+  stdio or streamable HTTP. Tools: `kairos_search`, `kairos_field`
+  (bounded), `kairos_wells_list`, `kairos_well_show`, `kairos_relate`
+  (evidence span required, idempotent), `kairos_doctor`. Limits are
+  clamped server-side with truncation disclosure. Loopback bind by
+  default; no built-in auth — tunnel with access control in front.
+  See docs/mcp.md.
+
+- **Semantic relational variables** (`kairos relate`): owner-asserted
+  `corroborates` / `contradicts` / `paste_carried_from` / `supersedes` /
+  `authored_by` / `migrated_to` relations with `origin=user`. An evidence
+  span is required; re-asserting the same relation is idempotent.
+- **Coherence field** (`kairos field [--well <name>] [--json]`):
+  deterministic topography (well depth, entity depth, contradiction
+  ridges, boundary crossings, flat entities) derived from relation
+  variables, mentions, and well membership under a published formula.
+  Every number carries its formula terms and evidence span ids. No
+  embeddings, no similarity. See docs/field-visualization.md.
+  The report is bounded (`--limit` / `--evidence-limit`) with complete
+  counts and explicit `truncated` disclosure, after an unbounded
+  `--json` run against a million-relation workspace tried to serialize
+  every tension.
+
 ## [0.1.1] — 2026-07-20
 
 Additive enhancements: agent tool adapter, demo command, streamlined install,

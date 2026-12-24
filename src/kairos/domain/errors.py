@@ -75,3 +75,15 @@ class ReadOnlySourceViolationError(KairosError):
     """Raised if any code path attempts to mutate registered source material."""
 
     exit_code = 2
+
+
+class InvalidPredicateError(KairosError):
+    """Raised by ``kairos relate`` for a predicate that is not semantic."""
+
+
+class EvidenceRequiredError(KairosError):
+    """Raised when a semantic relation is asserted without an evidence span.
+
+    No evidence, no relation: a semantic relational variable exists only
+    where a recorded span backs it.
+    """

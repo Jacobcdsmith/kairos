@@ -99,3 +99,32 @@ def test_only_kairos_tui_imports_textual() -> None:
         "textual/kairos.tui must only be imported by kairos.tui itself, or "
         "lazily inside cli/commands/tui.py's run():\n" + "\n".join(violations)
     )
+
+
+_MCP_DIR = _SRC_DIR / "mcp"
+_MCP_COMMAND_FILE = _SRC_DIR / "cli" / "commands" / "mcp.py"
+
+
+def test_only_kairos_mcp_imports_mcp_sdk() -> None:
+    """The MCP SDK is an optional dependency: only ``kairos.mcp`` may import
+    it, and ``cli/commands/mcp.py`` may only do so lazily (inside ``run()``),
+    so that ``kairos.cli.main``'s unconditional import never fails when the
+    SDK isn't installed. Note ``kairos.cli.commands.mcp`` itself is fine to
+    import — only the top-level ``mcp`` SDK package is restricted."""
+    violations: list[str] = []
+
+    for path in sorted(_SRC_DIR.rglob("*.py")):
+        if _MCP_DIR in path.parents:
+            continue
+        for name in _imported_module_names(path.read_text(encoding="utf-8")):
+            if name == "mcp" or name.startswith("mcp."):
+                violations.append(f"{path.relative_to(_SRC_DIR)} imports {name!r}")
+
+    for name in _module_level_imported_names(_MCP_COMMAND_FILE.read_text(encoding="utf-8")):
+        if name == "mcp" or name.startswith("mcp.") or name.startswith("kairos.mcp"):
+            violations.append(f"cli/commands/mcp.py imports {name!r} at module scope")
+
+    assert not violations, (
+        "mcp SDK must only be imported by kairos.mcp itself, or lazily inside "
+        "cli/commands/mcp.py's run():\n" + "\n".join(violations)
+    )
