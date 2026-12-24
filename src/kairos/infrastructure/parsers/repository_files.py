@@ -201,18 +201,17 @@ class PythonParser:
                             alias.name.split(".")[0],
                         )
 
-                elif isinstance(node, ast.ImportFrom):
-                    if node.module:
-                        _emit_import(
-                            result,
-                            artifact_id,
-                            file_path_str,
-                            node,
-                            parent_span_id,
-                            module_entity_id,
-                            ordinal,
-                            node.module.split(".")[0],
-                        )
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    _emit_import(
+                        result,
+                        artifact_id,
+                        file_path_str,
+                        node,
+                        parent_span_id,
+                        module_entity_id,
+                        ordinal,
+                        node.module.split(".")[0],
+                    )
 
         visit_body(tree.body, module_span_id)
         result.parse_status = ParseStatus.OK
