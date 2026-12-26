@@ -16,11 +16,16 @@ SDK is now a base dependency. Prepared for the official MCP Registry as
 
 - **MCP server** (`kairos mcp`, SDK included by default): plug any
   MCP-speaking LLM (Claude, ChatGPT, Codex, …) into a workspace over
-  stdio or streamable HTTP. Tools: `kairos_search`, `kairos_field`
-  (bounded), `kairos_wells_list`, `kairos_well_show`, `kairos_relate`
-  (evidence span required, idempotent), `kairos_doctor`. Limits are
+  stdio or streamable HTTP. Fourteen tools: `kairos_search`,
+  `kairos_field` (bounded), `kairos_wells_list`, `kairos_well_show`,
+  `kairos_relate` (evidence span required, idempotent), `kairos_doctor`,
+  `kairos_claim_check`, `kairos_audit`, `kairos_receipt`,
+  `kairos_contradictions`, `kairos_timeline`, `kairos_entities`,
+  `kairos_neighbors`, `kairos_what_changed`. Limits are
   clamped server-side with truncation disclosure. Loopback bind by
   default; no built-in auth — tunnel with access control in front.
+  An explicitly named `--workspace` is auto-created on first run, so
+  the one-command registry install works against a fresh folder.
   See docs/mcp.md.
 
 - **Semantic relational variables** (`kairos relate`): owner-asserted

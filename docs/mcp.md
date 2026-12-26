@@ -20,7 +20,11 @@ pip install kairos-provenance
 kairos mcp --workspace /path/to/workspace
 ```
 
-`--workspace` accepts the workspace root or any directory inside it.
+An explicitly named workspace (`--workspace` or `$KAIROS_WORKSPACE`) is
+created automatically on first run if it has no `.kairos/` yet, so
+pointing a client at a new folder just works. `--workspace` accepts the
+workspace root or any directory inside it; a path inside an existing
+workspace serves that workspace rather than nesting a new one.
 Without it, `$KAIROS_WORKSPACE` is used, then the current directory
 (walking up to find `.kairos/`).
 

@@ -218,3 +218,36 @@ def test_money_tools_claim_audit_receipt_and_graph(
     assert changed["counts"]["artifact_ingested"] >= 2
     assert changed["counts"]["event"] >= 1
     assert changed["items"]
+
+
+def test_mcp_explicit_workspace_auto_creates_on_first_run(tmp_path: Path) -> None:
+    """The advertised one-command install must work against a fresh folder."""
+    from kairos.cli.commands.mcp import open_context
+
+    fresh = tmp_path / "brand-new"  # does not exist yet
+    ctx = open_context(fresh, explicit=True)
+    assert ctx.workspace.root == fresh.resolve()
+    assert (fresh / ".kairos" / "kairos.db").is_file()
+    # Second open reuses it instead of failing on the existing .kairos/.
+    assert open_context(fresh, explicit=True).workspace.root == fresh.resolve()
+
+
+def test_mcp_implicit_workspace_never_auto_creates(tmp_path: Path) -> None:
+    """Bare `kairos mcp` outside a workspace errors; no .kairos/ litter."""
+    from kairos.cli.commands.mcp import open_context
+    from kairos.domain.errors import WorkspaceNotFoundError
+
+    with pytest.raises(WorkspaceNotFoundError):
+        open_context(tmp_path, explicit=False)
+    assert not (tmp_path / ".kairos").exists()
+
+
+def test_mcp_explicit_path_inside_workspace_serves_parent(workspace: Path) -> None:
+    """A named subdirectory resolves upward; no nested .kairos/ is created."""
+    from kairos.cli.commands.mcp import open_context
+
+    nested = workspace / "sub" / "dir"
+    nested.mkdir(parents=True)
+    ctx = open_context(nested, explicit=True)
+    assert ctx.workspace.root == workspace.resolve()
+    assert not (nested / ".kairos").exists()

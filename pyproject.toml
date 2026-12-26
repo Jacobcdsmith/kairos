@@ -129,4 +129,6 @@ venv = ".venv"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "."]
-asyncio_mode = "auto"
+# No asyncio_mode: pytest-asyncio lives in the tui-test extra, so setting
+# its ini option here warns on every base/dev test run. The TUI tests carry
+# explicit @pytest.mark.asyncio markers, so auto mode is not needed.

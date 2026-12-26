@@ -59,6 +59,7 @@ This is the **v0.1 substrate + v0.2-alpha interface**. Both are fully usable wit
 
 ```bash
 # MCP server, one command (official MCP Registry: io.github.JacobCDSmith/kairos)
+# A named workspace is created automatically on first run
 uvx kairos-provenance mcp --workspace /path/to/workspace
 
 # Or install the CLI (command name stays `kairos`)
@@ -107,13 +108,16 @@ Three panes: Explorer (results list), Workspace (transcript), Evidence (full cit
 
 ```bash
 pip install kairos-provenance   # MCP SDK included by default
-kairos mcp --workspace /path/to/workspace                      # stdio
+kairos mcp --workspace /path/to/workspace  # auto-creates the workspace if new                      # stdio
 kairos mcp --transport streamable-http --port 8000            # /mcp over HTTP
 ```
 
-Tools: `kairos_search`, `kairos_field` (bounded), `kairos_wells_list`,
-`kairos_well_show`, `kairos_relate` (evidence span required — no
-evidence, no relation), `kairos_doctor`. Client configs for Claude,
+Fourteen tools: `kairos_search`, `kairos_field` (bounded),
+`kairos_wells_list`, `kairos_well_show`, `kairos_relate` (evidence span
+required — no evidence, no relation), `kairos_doctor`,
+`kairos_claim_check`, `kairos_audit`, `kairos_receipt`,
+`kairos_contradictions`, `kairos_timeline`, `kairos_entities`,
+`kairos_neighbors`, `kairos_what_changed`. Client configs for Claude,
 ChatGPT, and Codex in [docs/mcp.md](docs/mcp.md).
 </details>
 
